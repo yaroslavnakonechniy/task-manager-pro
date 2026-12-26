@@ -71,3 +71,15 @@
 - **Priority:** Medium
 - **Status:** Not Executed
 - **Bug:** -
+
+### TC-08: Verify loading spinner alignment on Boards page
+- **Preconditions:**
+  1. User is logged in.
+  2. Network throttling is enabled (e.g., Slow 3G) or page is loading data from the server.
+- **Steps:**
+  1. Navigate to `/boards` (or reload the page).
+  2. Observe the loading spinner while boards are being fetched.
+- **Expected Result:** The loading spinner is horizontally and vertically centered within the main content area.
+- **Priority:** Low
+- **Status:** `FAIL`
+- **Bug:** `BUG-XX`
