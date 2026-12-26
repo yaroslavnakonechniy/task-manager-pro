@@ -176,3 +176,10 @@
       9.3 Confirmation message.
       9.4 [No] button.
       9.5 [Yes] button.
+
+  10. Create Comment modal (/tasks/:taskId/comments/create)
+    10.1 "Create Coment" modal title (typo; expected "Create Comment").
+    10.2 [×] close button.
+    10.3 "Create Comment" form heading.
+    10.4 "CommentMessage" textarea.
+    10.5 [Submit] button.
