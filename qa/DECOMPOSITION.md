@@ -145,7 +145,7 @@
       7.1 Edit Form
           7.1.1 "Edit task" heading.
           7.1.2 "TaskTitle" input field.
-          7.1.3 "TaskDescription" texarea.
+          7.1.3 "TaskDescription" textarea.
           7.1.4 [Save] button.
       7.2 Task Info board.
           7.2.1 "Task Info" heading.
@@ -157,15 +157,22 @@
           7.2.7 [Delete Task] button.
           7.2.8 [Back] button.
 
-  8. Task Comments (/tasks/:taskId/comments)
-    8.1 "you on comments page" placeholder text.
-    8.2 "you on comments List" comments list placeholder.
-    8.3 Task Info board.
-        8.3.1 "Task Info" heading.
-        8.3.2 TaskTitle.
-        8.3.3 TaskWorkflow.
-        8.3.4 TaskDescription.
-        8.3.5 [Edit Task] button.
-        8.3.6 [Add Comment] button.
-        8.3.7 [Delete Task] button.
-        8.3.8 [Back] button.
+  8.  Task Comments (/tasks/:taskId/comments)
+      8.1 "you on comments page" placeholder text.
+      8.2 "you on comments List" comments list placeholder.
+      8.3 Task Info board.
+          8.3.1 "Task Info" heading.
+          8.3.2 TaskTitle.
+          8.3.3 TaskWorkflow.
+          8.3.4 TaskDescription.
+          8.3.5 [Edit Task] button.
+          8.3.6 [Add Comment] button.
+          8.3.7 [Delete Task] button. 
+          8.3.8 [Back] button.
+
+  9.  Delete confirmation popover
+      9.1 Warning icon (!).
+      9.2 Title ("Delete Board?" / "Delete task?").
+      9.3 Confirmation message.
+      9.4 [No] button.
+      9.5 [Yes] button.
