@@ -46,7 +46,7 @@
 
   1.  Home Page
       1.1 Logo.
-      1.2 [Create] button.
+      1.2 [Create] button.     // open "Create Board modal window"
       1.3 [Log out] button.
 
   2.  Boards Page (/boards)
