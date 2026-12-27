@@ -1,76 +1,83 @@
-### TC-01: Open Edit Board page with prefilled data
+### TC-01: Update board with valid BoardName and Description
 - **Preconditions:**
-  1. User is logged in and on `/boards` with at least one board (e.g., `Board#1`).
+  1. User is logged in.
+  2. User on `/boards` with at least one board (e.g., `Board#1`)
 - **Steps:**
-  1. Click the pencil (edit) icon on the board card or `[Edit Board]` on `/boards/:id`.
-- **Expected Result:** User is redirected to `/boards/:id/edit`, and `"BoardName"` and `"Description"` are prefilled with the current board values.
-- **Priority:** High
-- **Status:** Not Executed
+  1. Click the pencil (edit) icon on the board card.
+  2. Update `"BoardName"` to `"Board#1 Updated"`.
+  3. Update `"Description"` to `"Updated tasks description"`.
+  4. Click `[Submit]`.
+- **Expected Result:** Update request succeeds with massage `"Board updated successfully"`, user is redirected (e.g., to  `/boards/:id`), and updated values persist after page reload.
+- **Priority:** `Critical`
+- **Status:** `PASSED`
 - **Bug:** -
 
-### TC-02: Update board with valid BoardName and Description
+### TC-02: Update board with empty BoardName
 - **Preconditions:**
-  1. User is logged in and on `/boards/:id/edit`.
+  1. User is logged in.
+  2. User on `/boards` with at least one board (e.g., `Board#1`).
 - **Steps:**
-  1. Update `"BoardName"` to `"Board#1 Updated"`.
-  2. Update `"Description"` to `"Updated tasks description"`.
-  3. Click `[Submit]`.
-- **Expected Result:** Update request succeeds, user is redirected (e.g., to  `/boards/:id`), and updated values persist after page reload.
-- **Priority:** Critical
-- **Status:** Not Executed
-- **Bug:** -
-
-### TC-03: Update board with empty BoardName
-- **Preconditions:**
-  1. User is logged in and on `/boards/:id/edit`.
-- **Steps:**
-  1. Clear `"BoardName"` so it is empty.
-  2. Click `[Submit]`.
+  1. Click the pencil (edit) icon on the board card.
+  2. Clear `"BoardName"` so it is empty.
+  3. Satay the same `"Description"` value.
+  4. Click `[Submit]`.
 - **Expected Result:** Submission is blocked and a required validation error is shown for `"BoardName"`.
-- **Priority:** High
-- **Status:** Not Executed
+- **Priority:** `High`
+- **Status:** `PASSED`
 - **Bug:** -
 
-### TC-04: Update board with whitespace-only BoardName
+### TC-03: Update board with whitespace-only BoardName
 - **Preconditions:**
-  1. User is logged in and on `/boards/:id/edit`.
+  1. User is logged in.
+  2. User on `/boards` with at least one board (e.g., `Board#1`).
 - **Steps:**
-  1. Replace `"BoardName"` with `"   "`.
-  2. Click `[Submit]`.
+  1. Click the pencil (edit) icon on the board card.
+  2. Replace `"BoardName"` with `"   "`.
+  3. Satay the same `"Description"` value.
+  4. Click `[Submit]`.
 - **Expected Result:** Whitespace-only `"BoardName"` is rejected and existing board data is not overwritten.
-- **Priority:** Medium
-- **Status:** Not Executed
+- **Priority:** `Medium`
+- **Status:** `PASSED`
 - **Bug:** -
 
-### TC-05: Update board with empty Description
+### TC-04: Update board with empty Description
 - **Preconditions:**
-  1. User is logged in and on `/boards/:id/edit`.
+  1. User is logged in.
+  2. User on `/boards` with at least one board (e.g., `Board#1`).
 - **Steps:**
-  1. Clear `"Description"` so it is empty.
-  2. Click `[Submit]`.
+  1. Click the pencil (edit) icon on the board card.
+  2. Satay the same `"BoardName"` value.
+  3. Clear `"Description"` so it is empty.
+  4. Click `[Submit]`.
 - **Expected Result:** Submission is blocked and a required validation error is shown for `"Description"` (since the field is marked `*`).
-- **Priority:** High
-- **Status:** Not Executed
+- **Priority:** `High`
+- **Status:** `PASSED`
 - **Bug:** -
 
-### TC-06: Update board with whitespace-only Description
+### TC-05: Update board with whitespace-only Description
 - **Preconditions:**
-  1. User is logged in and on `/boards/:id/edit`.
+  1. User is logged in.
+  2. User on `/boards` with at least one board (e.g., `Board#1`).
 - **Steps:**
-  1. Replace `"Description"` with `"   "`.
-  2. Click `[Submit]`.
+  1. Click the pencil (edit) icon on the board card.
+  2. Satay the same `"BoardName"` value.
+  3. Replace `"Description"` with `"   "`.
+  4. Click `[Submit]`.
 - **Expected Result:** Whitespace-only `"Description"` is rejected and existing board data is not overwritten.
-- **Priority:** Medium
-- **Status:** Not Executed
+- **Priority:** `Medium`
+- **Status:** `PASSED`
 - **Bug:** -
 
-### TC-07: Discard edits on browser Back / reload
+### TC-06: Discard edits on browser Back / reload
 - **Preconditions:**
-  1. User is logged in and on `/boards/:id/edit`.
+  1. User is logged in.
+  2. User on `/boards` with at least one board (e.g., `Board#1`).
 - **Steps:**
-  1. Modify `"BoardName"` and `"Description"` without clicking `[Submit]`.
-  2. Reload the page or navigate back.
+  1. Click the pencil (edit) icon on the board card.
+  2. Update `"BoardName"` to `"Board#1 Updated"`.
+  3. Update `"Description"` to `"Updated tasks description"`.
+  4. Reload the page or navigate back.
 - **Expected Result:** Unsaved changes are not persisted and the board retains its previous values.
-- **Priority:** Low
-- **Status:** Not Executed
+- **Priority:** `Low`
+- **Status:** `PASSED`
 - **Bug:** -

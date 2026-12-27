@@ -5,9 +5,9 @@
 - **Steps:**
   1. Click the `[Log in]` button in the header.
 - **Expected Result:** User is redirected to `/login` and the Login Form is displayed.
-- **Priority:** Critical
-- **Status:** Not Executed
-- **Bug:** -
+- **Priority:** `Critical`
+- **Status:** `PASS`
+- **Bug:** 
 
 ### TC-02: Login with valid credentials
 - **Preconditions:**
@@ -19,8 +19,8 @@
   2. Fill in `"Password"` with a valid password.
   3. Click `[Login]`.
 - **Expected Result:** Success message is shown and user is redirected to `/boards`.
-- **Priority:** Critical
-- **Status:** Not Executed
+- **Priority:** `Critical`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-03: Login with empty Email field
@@ -32,8 +32,8 @@
   2. Fill in `"Password"` with a valid password.
   3. Click `[Login]`.
 - **Expected Result:** Form submission is blocked and a required validation error is displayed under `"Email"`.
-- **Priority:** High
-- **Status:** Not Executed
+- **Priority:** `High`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-04: Login with empty Password field
@@ -45,8 +45,8 @@
   2. Leave `"Password"` empty.
   3. Click `[Login]`.
 - **Expected Result:** Form submission is blocked and a required validation error is displayed under `"Password"`.
-- **Priority:** High
-- **Status:** Not Executed
+- **Priority:** `High`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-05: Login with invalid Email format
@@ -55,11 +55,11 @@
   2. User is on the Login Page (`/login`).
 - **Steps:**
   1. Fill in `"Email"` with `"john.gmail.com"`.
-  2. Fill in `"Password"` with any non-empty value.
+  2. Fill in `"Password"` with `"John12345"`.
   3. Click `[Login]`.
-- **Expected Result:** Login fails without redirecting to `/boards` (note: `LoginPages.tsx` currently has no `type: 'email'` rule, so verify server response and log a bug if missing client validation should be added).
-- **Priority:** Medium
-- **Status:** Not Executed
+- **Expected Result:** Error message is displayed `Login error`, user stays on `/login`, and no redirect to `/boards` occurs.
+- **Priority:** `Medium`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-06: Login with non-existent Email
@@ -69,11 +69,11 @@
   3. User is on the Login Page (`/login`).
 - **Steps:**
   1. Fill in `"Email"` with `"unknown@gmail.com"`.
-  2. Fill in `"Password"` with any non-empty value.
+  2. Fill in `"Password"` with `"John12345"`.
   3. Click `[Login]`.
-- **Expected Result:** Error message is displayed, user stays on `/login`, and no redirect to `/boards` occurs.
-- **Priority:** High
-- **Status:** Not Executed
+- **Expected Result:** Error message is displayed `Login error`, user stays on `/login`, and no redirect to `/boards` occurs.
+- **Priority:** `High`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-07: Login with incorrect Password
@@ -83,11 +83,11 @@
   3. User is on the Login Page (`/login`).
 - **Steps:**
   1. Fill in `"Email"` with `"john@gmail.com"`.
-  2. Fill in `"Password"` with an incorrect password.
+  2. Fill in `"Password"` with `"John1111"`.
   3. Click `[Login]`.
-- **Expected Result:** Error message is displayed and user stays on `/login`.
-- **Priority:** High
-- **Status:** Not Executed
+- **Expected Result:** Error message is displayed `Login error`, user stays on `/login`, and no redirect to `/boards` occurs.
+- **Priority:** `High`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-08: Verify Password field is masked on Login form
@@ -97,8 +97,8 @@
 - **Steps:**
   1. Enter `"Secret123"` into `"Password"`.
 - **Expected Result:** Entered characters are masked by default.
-- **Priority:** Low
-- **Status:** Not Executed
+- **Priority:** `Low`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-09: Navigate to Registration page via "Sign Up" link
@@ -108,8 +108,8 @@
 - **Steps:**
   1. Click the `"Sign Up"` link directly under the `[Login]` button.
 - **Expected Result:** User is redirected to `/register` and the Registration Form is displayed.
-- **Priority:** Medium
-- **Status:** Not Executed
+- **Priority:** `Medium`
+- **Status:** `PASS`
 - **Bug:** -
 
 ### TC-10: Toggle Password visibility on Login form
@@ -121,6 +121,6 @@
   2. Click the eye icon inside the `"Password"` field.
   3. Click the eye icon again.
 - **Expected Result:** After the first click, the password is shown in plain text (`"Secret123"`). After the second click, the password is masked again.
-- **Priority:** Low
-- **Status:** Not Executed
+- **Priority:** `Low`
+- **Status:** `PASS`
 - **Bug:** -
