@@ -122,3 +122,23 @@
 - **Expected Result:** Whitespace-only `"CommentMessage"` is rejected with a clear validation error message, and no request is sent / no comment is created.
 - **Attachments:** `https://www.loom.com/share/6a5fcc9896394091900372235eb55ead`
 - **Related TC:** `Tasks/Create_Comment_Modal.md` -> `TC-03`
+
+### BUG-09: All Comments API endpoints return 404 Not Found on Render production
+- **Severity:** `Blocker`
+- **Priority:** `High`
+- **Environment:** API / Render (`https://tasks-manager-67mi.onrender.com/api/v1`), Postman
+- **Preconditions:**
+  1. User is authenticated and a valid session cookie is set.
+  2. A valid `taskId` exists in the system.
+  3. Postman collection `Task-Manager-Pro-API.postman_collection.json` and environment `Render.postman_environment.json` are loaded.
+- **Steps to Reproduce:**
+  1. Execute requests from the `Comments` folder in sequence (or individually):
+     - `POST /api/v1/comments`
+     - `GET /api/v1/comments?taskId={{taskId}}`
+     - `GET /api/v1/tasks/{{taskId}}/comments`
+     - `PUT /api/v1/comments/{{commentId}}`
+     - `DELETE /api/v1/comments/{{commentId}}`
+- **Actual Result:** All 5 `Comments` endpoints fail with `404 Not Found` (`NOT_FOUND`). The current Render deployment is missing the `Comments` routes, blocking the entire module.
+- **Expected Result:** All `Comments` endpoints are registered and return expected responses per the API contract (`201` on create, `200` on read/update/delete).
+- **Related TC:** `API / Comments` (Postman collection), `Tasks/Comments.md` -> `TC-01`, `Tasks/Create_Comment_Modal.md` -> `TC-01`
+- **Linked Bug:** `BUG-07` (UI manifestation on comment creation)
