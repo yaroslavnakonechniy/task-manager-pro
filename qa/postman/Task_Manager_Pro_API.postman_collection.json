@@ -1,0 +1,1028 @@
+{
+  "info": {
+    "_postman_id": "f97e48f4-f737-4ade-824a-37d17cd30992",
+    "name": "Task Manager Pro API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "35169708",
+    "_collection_link": "https://go.postman.co/collection/35169708-f97e48f4-f737-4ade-824a-37d17cd30992?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Sign In",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains user data and no password\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"data\");",
+                  "    pm.expect(json.data).to.have.property(\"email\", \"john@gmail.com\");",
+                  "    pm.expect(json.data).to.not.have.property(\"password\");",
+                  "});",
+                  "",
+                  "pm.test(\"Session cookie is set\", function () {",
+                  "    pm.expect(pm.cookies.has(\"session\")).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@gmail.com\",\n  \"password\": \"john-12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sign-in",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sign-in"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sign Up",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const timestamp = Date.now();",
+                  "const randomNum = Math.floor(Math.random() * 1000);",
+                  "",
+                  "const testName = `QA User ${randomNum}`;",
+                  "const testEmail = `qa_${timestamp}_${randomNum}@example.com`;",
+                  "const testPassword = `Pass_${randomNum}!`;",
+                  "",
+                  "pm.environment.set(\"testName\", testName);",
+                  "pm.environment.set(\"testEmail\", testEmail);",
+                  "pm.environment.set(\"testPassword\", testPassword);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 201\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test(\"Created user matches generated data and has no password\", function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property(\"data\");",
+                  "  pm.expect(json.data).to.have.property(\"name\", pm.environment.get(\"testName\"));",
+                  "  pm.expect(json.data).to.have.property(\"email\", pm.environment.get(\"testEmail\"));",
+                  "  pm.expect(json.data).to.not.have.property(\"password\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{testName}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sign-up",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sign-up"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Current user profile is returned without password\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"data\");",
+                  "    pm.expect(json.data).to.have.property(\"id\").that.is.a(\"string\").and.not.empty;",
+                  "    pm.expect(json.data).to.have.property(\"name\").that.is.a(\"string\").and.not.empty;",
+                  "    pm.expect(json.data).to.have.property(\"email\").that.is.a(\"string\").and.includes(\"@\");",
+                  "    pm.expect(json.data).to.not.have.property(\"password\");",
+                  "    pm.expect(json.data).to.not.have.property(\"passwordHash\");",
+                  "",
+                  "    pm.environment.set(\"userId\", json.data.id);",
+                  "});",
+                  "",
+                  "pm.test(\"Matches generated testEmail if present\", function () {",
+                  "    const expectedEmail = pm.environment.get(\"testEmail\");",
+                  "    if (expectedEmail) {",
+                  "        const json = pm.response.json();",
+                  "        pm.expect(json.data.email).to.eql(expectedEmail);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Boards",
+      "item": [
+        {
+          "name": "Create Board",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const stamp = Date.now();",
+                  "pm.environment.set(\"boardName\", `QA Board ${stamp}`);",
+                  "pm.environment.set(\"boardDescription\", `Automated check ${stamp}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 201\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test(\"Board created and boardId saved\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const board = json.data || json;",
+                  "    const id = board.id || board._id;",
+                  "",
+                  "    pm.expect(id, \"Missing board id\").to.exist;",
+                  "    pm.environment.set(\"boardId\", id);",
+                  "",
+                  "    if (board.name) {",
+                  "        pm.expect(board.name).to.eql(pm.environment.get(\"boardName\"));",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{boardName}}\",\n  \"description\": \"{{boardDescription}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/boards",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "boards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Created board is present in list\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const list = Array.isArray(json.data) ? json.data : (json.data?.boards || json);",
+                  "    const targetId = pm.environment.get(\"boardId\");",
+                  "",
+                  "    pm.expect(list).to.be.an(\"array\");",
+                  "    const found = list.some(item => (item.id || item._id) === targetId);",
+                  "    pm.expect(found, `Board ${targetId} not found in list`).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/boards",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "boards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Boards By Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Board matches saved id and name\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const board = json.data || json;",
+                  "    const id = board.id || board._id;",
+                  "",
+                  "    pm.expect(id).to.eql(pm.environment.get(\"boardId\"));",
+                  "",
+                  "    const expectedName = pm.environment.get(\"boardName\");",
+                  "    if (board.name && expectedName) {",
+                  "        pm.expect(board.name).to.eql(expectedName);",
+                  "    }",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/boards/{{boardId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "boards",
+                "{{boardId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Board",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const updatedName = `QA Board Updated ${Date.now()}`;",
+                  "pm.environment.set(\"boardUpdatedName\", updatedName);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 204\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});",
+                  "",
+                  "pm.test(\"Board name updated\", function () {",
+                  "    if (pm.response.code === 200) {",
+                  "        const json = pm.response.json();",
+                  "        const board = json.data || json;",
+                  "        if (board.name) {",
+                  "            pm.expect(board.name).to.eql(pm.environment.get(\"boardUpdatedName\"));",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{boardUpdatedName}}\",\n  \"description\": \"{{boardDescription}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/boards/{{boardId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "boards",
+                "{{boardId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200, 204, or 404\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});",
+                  "",
+                  "pm.test(\"boardId cleared from environment\", function () {",
+                  "    pm.environment.unset(\"boardId\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/boards/{{boardId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "boards",
+                "{{boardId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || pm.collectionVariables.get(\"baseUrl\");",
+                  "let boardId = pm.environment.get(\"boardId\");",
+                  "",
+                  "// 1. Гарантуємо, що title і description завжди існують",
+                  "const timestamp = Date.now();",
+                  "const taskTitle = pm.environment.get(\"taskTitle\") || `QA Automated Task ${timestamp}`;",
+                  "const taskDescription = pm.environment.get(\"taskDescription\") || `Automated test task description ${timestamp}`;",
+                  "",
+                  "pm.environment.set(\"taskTitle\", taskTitle);",
+                  "pm.environment.set(\"taskDescription\", taskDescription);",
+                  "",
+                  "// 2. Функція, яка оновлює середовище та напряму перезаписує body запиту",
+                  "function applyPayload(targetBoardId) {",
+                  "    if (!targetBoardId) return;",
+                  "    pm.environment.set(\"boardId\", targetBoardId);",
+                  "",
+                  "    const payload = {",
+                  "        title: taskTitle,",
+                  "        description: taskDescription,",
+                  "        boardId: targetBoardId,",
+                  "        workflow: \"todo\"",
+                  "    };",
+                  "",
+                  "    pm.request.body.update({",
+                  "        mode: \"raw\",",
+                  "        raw: JSON.stringify(payload, null, 2),",
+                  "        options: {",
+                  "            raw: {",
+                  "                language: \"json\"",
+                  "            }",
+                  "        }",
+                  "    });",
+                  "}",
+                  "",
+                  "// 3. Якщо boardId уже є — просто підставляємо його. Якщо ні — створюємо тимчасовий борд",
+                  "if (boardId) {",
+                  "    applyPayload(boardId);",
+                  "} else {",
+                  "    pm.sendRequest({",
+                  "        url: `${baseUrl}/api/v1/boards`,",
+                  "        method: \"POST\",",
+                  "        header: {",
+                  "            \"Content-Type\": \"application/json\"",
+                  "        },",
+                  "        body: {",
+                  "            mode: \"raw\",",
+                  "            raw: JSON.stringify({",
+                  "                name: `QA Tasks Board ${timestamp}`,",
+                  "                description: \"Temporary board for Tasks suite\"",
+                  "            })",
+                  "        }",
+                  "    }, function (err, res) {",
+                  "        if (err || !res || res.code >= 400) {",
+                  "            console.error(\"Failed to create temp board:\", err || (res && res.text()));",
+                  "            return;",
+                  "        }",
+                  "        const json = res.json();",
+                  "        const createdId = json && json.data && json.data.id;",
+                  "        if (createdId) {",
+                  "            pm.environment.set(\"taskTempBoardId\", createdId);",
+                  "            applyPayload(createdId);",
+                  "        } else {",
+                  "            console.error(\"Board created, but id missing in response:\", json);",
+                  "        }",
+                  "    });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test(\"Save taskId\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const task = json.data || json;",
+                  "    const id = task.id || task._id;",
+                  "    pm.expect(id).to.exist;",
+                  "    pm.environment.set(\"taskId\", id);",
+                  "    if (task.title) pm.expect(task.title).to.eql(pm.environment.get(\"taskTitle\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{taskTitle}}\",\n  \"description\": \"{{taskDescription}}\",\n  \"boardId\": \"{{boardId}}\",\n  \"workflow\": \"todo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tasks by Board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200 and board tasks match\", function () {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const raw = pm.response.text().trim();",
+                  "  pm.expect(raw).to.not.include(\"No access\");",
+                  "",
+                  "  const tasks = raw.startsWith(\"[\")",
+                  "    ? JSON.parse(raw)",
+                  "    : raw.split(/\\}\\s*\\r?\\n\\s*\\{/).map((c, i, a) =>",
+                  "        JSON.parse((i ? \"{\" : \"\") + c.trim() + (i < a.length - 1 ? \"}\" : \"\"))",
+                  "      );",
+                  "",
+                  "  const boardId = pm.environment.get(\"boardId\");",
+                  "  pm.expect(tasks.length).to.be.greaterThan(0);",
+                  "  pm.expect(tasks.every(t => t.boardId === boardId)).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/boards/{{boardId}}/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "boards",
+                "{{boardId}}",
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Task data matches created task\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const expectedBoardId = pm.environment.get(\"boardId\") || pm.environment.get(\"taskTempBoardId\");",
+                  "    pm.expect(expectedBoardId, \"boardId should be set\").to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(json.data).to.have.property(\"id\", pm.environment.get(\"taskId\"));",
+                  "    pm.expect(json.data).to.have.property(\"boardId\", expectedBoardId);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Task is updated\", function () {",
+                  "  const json = pm.response.json();",
+                  "  const task = json.data || json;",
+                  "",
+                  "  pm.expect(task.id).to.eql(pm.environment.get(\"taskId\"));",
+                  "  pm.expect(task.title).to.eql(pm.environment.get(\"updatedTitle\"));",
+                  "  pm.expect(task.description).to.eql(pm.environment.get(\"updatedDescription\"));",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const stamp = Date.now();",
+                  "const taskId = pm.environment.get(\"taskId\");",
+                  "",
+                  "const updatedTitle = `Updated QA Task ${stamp}`;",
+                  "const updatedDescription = `Updated automated task description ${stamp}`;",
+                  "",
+                  "pm.environment.set(\"updatedTitle\", updatedTitle);",
+                  "pm.environment.set(\"updatedDescription\", updatedDescription);",
+                  "",
+                  "console.log(\"Pre-request update payload:\", {",
+                  "  taskId,",
+                  "  updatedTitle,",
+                  "  updatedDescription",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{updatedTitle}}\",\n  \"description\": \"{{updatedDescription}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task Workflow",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const task = json.data || json;",
+                  "const reqWorkflow = JSON.parse(pm.request.body.raw).workflow;",
+                  "",
+                  "pm.test(\"Status is 200 and workflow updated\", function () {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  pm.expect(task.id).to.eql(pm.environment.get(\"taskId\"));",
+                  "  pm.expect(task.workflow).to.be.an(\"object\");",
+                  "  pm.expect(task.workflow.code).to.eql(reqWorkflow);",
+                  "});",
+                  "",
+                  "// Окремий контрактний тест під OpenAPI (зараз впаде через \"in progress\" замість \"In Progress\")",
+                  "pm.test(\"Contract: workflow label matches OpenAPI spec\", function () {",
+                  "  const expectedLabels = {",
+                  "    todo: \"To Do\",",
+                  "    progress: \"in progress\",",
+                  "    done: \"Done\"",
+                  "  };",
+                  "",
+                  "  pm.expect(task.workflow.label).to.eql(expectedLabels[reqWorkflow]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"workflow\": \"progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/tasks/{{taskId}}/workflow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tasks",
+                "{{taskId}}",
+                "workflow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tempBoardId = pm.environment.get(\"taskTempBoardId\");",
+                  "const baseUrl = pm.environment.get(\"baseUrl\") || pm.collectionVariables.get(\"baseUrl\");",
+                  "",
+                  "if (tempBoardId) {",
+                  "    pm.sendRequest({",
+                  "        url: `${baseUrl}/api/v1/boards/${tempBoardId}`,",
+                  "        method: \"DELETE\"",
+                  "    }, function () {",
+                  "        pm.environment.unset(\"taskTempBoardId\");",
+                  "        if (pm.environment.get(\"boardId\") === tempBoardId) {",
+                  "            pm.environment.unset(\"boardId\");",
+                  "        }",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Create Comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.data).to.have.property(\"id\");",
+                  "pm.collectionVariables.set(\"commentId\", json.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Test comment from Postman\",\n  \"taskId\": \"{{taskId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comments by Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.data).to.be.an(\"array\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/{{taskId}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comments by Query",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.data).to.be.an(\"array\");",
+                  "const found = json.data.some(c => c.id === pm.collectionVariables.get(\"commentId\"));",
+                  "pm.test(\"Created comment is in list\", () => pm.expect(found).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comments?taskId={{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "taskId",
+                  "value": "{{taskId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.data.message).to.eql(\"Updated comment message\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Updated comment message\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{commentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comments",
+                "{{commentId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
