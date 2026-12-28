@@ -561,7 +561,7 @@ commentsRouter.post('/', [body('message').notEmpty(), body('taskId').notEmpty()]
         };
 
         const response = await axios.post(COMMENTS_URL, newCommentPayload);
-        return successResponse(res, STATUS_CODES.CREATED, response.data);
+        return successResponse(res, Status.CREATED, response.data);
     } catch (error) {
         return errorResponse(res, 500, "SERVER_ERROR", "Failed to create comment.");
     }
